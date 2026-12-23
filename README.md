@@ -2,7 +2,7 @@
 
 Create a meeting, send the link, talk and chat. Built to stay usable when things go wrong.
 
-**Live:** _add your Vercel URL_
+**Live:** https://web-three-self-76.vercel.app (API: Render free tier, so the first request can take about a minute)
 
 ## Features
 - Invite links, two seats per room, "room is full" for a third person
