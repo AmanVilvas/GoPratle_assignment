@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 import { test, expect } from '@playwright/test';
-import { MongoMemoryServer } from '../server/node_modules/mongodb-memory-server-core/index.js';
+import { MongoMemoryServer } from '../server/node_modules/mongodb-memory-server-core/lib/index.js';
 
 let mongo;
 let api;
