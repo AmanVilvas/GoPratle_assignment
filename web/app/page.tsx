@@ -11,8 +11,10 @@ export default function Home() {
   const [slow, setSlow] = useState(false);
   const [error, setError] = useState('');
   const [link, setLink] = useState('');
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    setReady(true);
     void fetch(`${API_URL}/health`).catch(() => {}); // wake a sleeping server early
   }, []);
 
@@ -44,13 +46,13 @@ export default function Home() {
       <section className="card">
         <h1>Pairline</h1>
         <p className="muted">Video calls for exactly two people. Create a meeting and share its link.</p>
-        <button className="primary" onClick={start} disabled={busy}>
+        <button className="primary" onClick={start} disabled={!ready || busy}>
           {busy ? 'Creating…' : 'New meeting'}
         </button>
         {slow && <p className="muted">The server is waking up. This can take up to a minute.</p>}
         {error && <p className="error" role="alert">{error}</p>}
         <form className="row" onSubmit={open}>
-          <input value={link} onChange={(e) => setLink(e.target.value)} placeholder="Or paste an invite link" aria-label="Invite link" />
+          <input value={link} onChange={(e) => setLink(e.target.value)} placeholder="Or paste an invite link" aria-label="Invite link" disabled={!ready} />
           <button type="submit" disabled={!link.trim()}>Open</button>
         </form>
       </section>

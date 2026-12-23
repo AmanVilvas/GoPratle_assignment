@@ -16,7 +16,9 @@ export function ChatPanel({ messages, selfId, online, onSend }: Props) {
   const [failed, setFailed] = useState(false);
   const end = useRef<HTMLLIElement>(null);
 
-  useEffect(() => end.current?.scrollIntoView({ block: 'end' }), [messages.length]);
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: 'end' });
+  }, [messages.length]);
 
   async function send(event: React.FormEvent) {
     event.preventDefault();

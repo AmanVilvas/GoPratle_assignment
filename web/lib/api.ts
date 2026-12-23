@@ -23,6 +23,7 @@ const MESSAGES: Record<string, string> = {
   unauthorized: 'Your session expired. Reload the page to join again.',
   forbidden: 'Only the meeting creator can do that.',
   invalid: 'Please check what you entered.',
+  rate_limited: 'Too many requests. Wait a minute and try again.',
   network: 'Cannot reach the server. Check your connection and try again.',
 };
 

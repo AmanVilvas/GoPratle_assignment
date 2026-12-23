@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getMeeting, joinMeeting } from '@/lib/api';
 import { CallSession } from '@/lib/call';
 import { getLocalMedia, stopMedia, type LocalMedia } from '@/lib/media';
-import { clearSeat, readHostKey, readSeat, saveSeat } from '@/lib/storage';
+import { readHostKey, readSeat, saveSeat } from '@/lib/storage';
 import { VideoTile } from './VideoTile';
 
 export function PreJoin({ code, onJoined }: { code: string; onJoined: (session: CallSession) => void }) {
@@ -17,12 +17,14 @@ export function PreJoin({ code, onJoined }: { code: string; onJoined: (session: 
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [returning, setReturning] = useState(false);
+  const [ready, setReady] = useState(false); // typing before hydration would be lost
   const handedOver = useRef(false);
 
   useEffect(() => {
     const seat = readSeat(code);
     setName(seat?.name ?? '');
     setReturning(Boolean(seat));
+    setReady(true);
     getMeeting(code)
       .then((meeting) => {
         if (meeting.full && !seat) setBlocked('Room is full. Only two people can join.');
@@ -62,9 +64,7 @@ export function PreJoin({ code, onJoined }: { code: string; onJoined: (session: 
       handedOver.current = true;
       onJoined(new CallSession({ code, join: result, stream: media.stream, mic, cam }));
     } catch (e) {
-      const failure = e as Error & { code?: string };
-      if (failure.code === 'unauthorized') clearSeat(code);
-      setError(failure.message);
+      setError((e as Error).message);
       setBusy(false);
     }
   }
@@ -100,7 +100,7 @@ export function PreJoin({ code, onJoined }: { code: string; onJoined: (session: 
           </button>
         </div>
         <form className="row" onSubmit={join}>
-          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="Your name" aria-label="Your name" autoFocus />
+          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="Your name" aria-label="Your name" disabled={!ready} />
           <button className="primary" type="submit" disabled={!media || !name.trim() || busy}>
             {busy ? 'Joining…' : 'Join'}
           </button>
